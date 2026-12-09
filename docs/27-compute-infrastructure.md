@@ -59,7 +59,7 @@ DDP 的 bucket 可将通信与反向重叠，FSDP 的预取可隐藏参数 gathe
 
 传统网络路径可能经过主机网络栈和内存中转。RDMA 提供受管理的远端内存访问，减少部分 CPU 处理/复制，需要内存注册、设备和传输支持；它不替代应用的授权、对象版本或成功提交语义。
 
-GPUDirect RDMA 可在支持组合中让网卡等设备直接访问 GPU 内存，省去部分主机中转。收到网络完成信号与 GPU 安全可用数据的关系仍需按驱动/同步合同处理。GPUDirect Storage 面向存储到 GPU 的路径，支持条件和收益不能由前者推断。
+GPUDirect RDMA 可在支持组合中让网卡等设备直接访问 GPU 内存，省去部分主机中转。收到网络完成信号与 GPU 安全可用数据的关系仍需按驱动/同步合同处理。GPUDirect Storage 面向存储到 GPU 的路径，支持条件和收益不能由前者推断；类似地，部分推理引擎（如 [MFlashKV](https://github.com/MiniMax-AI/MFlashKV)）也让加速器直接向本地或远端 NVMe SSD 发起批量异步 4 KiB 块读写（如 CUDA 经 RoCEv2 或昇腾 AIV 经 UDMA），绕过主机 CPU 调度与文件系统路径。具体 NVMe 队列与存储协议实现由 [AI Storage Notes](https://miauyle.github.io/ai-storage-notes/) 展开，本库只跟踪设备侧同步与可见性边界。
 
 “零拷贝”要指明省掉哪次复制，数据仍需跨通道搬运，格式转换、注册、同步与访问控制仍有成本。训练输入、状态通信与模型加载都需要沿实际路径判断收益，不能由一个技术名推断全链路效果。
 

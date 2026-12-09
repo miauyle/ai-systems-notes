@@ -130,7 +130,7 @@ Communication / computation overlap 在依赖允许时同时推进工作。通�
 
 重叠争用 HBM、SM、NIC，并延长缓冲寿命；为了重叠多留几份权重/通信缓冲，可能让峰值 OOM。优化按依赖、实际重叠与容量共同评估，训练见[第 17 章](17-training-engineering.md)，硬件见[第 27 章](27-compute-infrastructure.md)。
 
-Cache 性能比较应记录命中长度/字节、真正省去的工作、取回耗时和驻留代价，而不只计有任意命中的请求比例。Prefix Cache 机制由[第 18 章](18-inference-engineering.md)主责，KV/load/locality 路由冲突由[第 10 章](10-serving-and-distributed.md)主责，权重缓存与冷启动由[第 29 章](29-ai-platform-and-cluster-scheduling.md)主责；本章用剩余关键路径和 SLO 比较其收益。
+Cache 性能比较应记录命中长度/字节、真正省去的工作、取回耗时和驻留代价，而不只计有任意命中的请求比例。Prefix Cache 机制由[第 18 章](18-inference-engineering.md)主责，KV/load/locality 路由冲突由[第 10 章](10-serving-and-distributed.md)主责，权重缓存与冷启动由[第 29 章](29-ai-platform-and-cluster-scheduling.md)主责；本章用剩余关键路径和 SLO 比较其收益。若采用“稀疏块提前预测 + SSD 异步预取”（如 [MFlashKV](https://github.com/MiniMax-AI/MFlashKV)），I/O 延迟被重叠进中间层计算，容量瓶颈从 HBM 单价转向 SSD 容量、IOPS 与擦写寿命（TBW）；其 TPOT 与并发上限收益同样依赖模型稀疏命中率、并发负载与回放条件，不能脱离负载直接外推。
 
 ## Cost per request / token 的分母也有约束
 
@@ -146,7 +146,7 @@ API 输入、缓存输入与输出可能采用不同价格；thinking、工具�
 
 评估模型选择时，在同一任务集与完成标准下记录全部调用、缓存冷热、实际 Token、工具/环境用量、失败和人工返工，并同时报告成功率、合格任务成本及端到端尾延迟。路由到更小模型或按难度增加 reasoning effort，是需要验证的策略；分类、升级重试和多候选本身也有成本，不能默认都能节省。
 
-近期发布可作为这种评估的对象：[MiniMax M3.1 Flash（2026-10-19）](https://www.minimax.io/blog/minimax-m31f)强调 Agent 效率与成本，但其发布说明中的速度、降本和分数属于厂商口径，并说明权重将后续发布；[Gemini 4 Argon 开发者发布（2026-10-13）](https://blog.google/innovation-and-ai/technology/developers-tools/build-with-gemini-4-argon/)强调长流程工作。这些资料不公开完整内部机制，不能据名称推断架构或沿用宣传倍率做容量规划。发布与开放范围核实于 2026-10-21。
+近期发布可作为这种评估的对象：[MiniMax M3.1 Flash（2026-10-19）](https://www.minimax.io/blog/minimax-m31f)强调 Agent 效率与成本，但其发布说明中的速度、降本和分数属于厂商口径，并说明权重将后续发布；[MiniMax MFlashKV（2026-12）](https://github.com/MiniMax-AI/MFlashKV)进一步开源了服务 MiniMax M4 长会话的 NVMe KV I/O 引擎与技术报告，但同样未发布 M4 完整权重，其高并发 TPOT 与介质降本数据仍属特定负载下的官方实测口径；[Gemini 4 Argon 开发者发布（2026-10-13）](https://blog.google/innovation-and-ai/technology/developers-tools/build-with-gemini-4-argon/)强调长流程工作。这些资料不全部公开完整内部机制，不能据名称推断架构或沿用宣传倍率做容量规划。发布与开放范围核实于 2026-12-09。
 
 引擎离线吞吐、独立 Prefill/Decode 测量与在线服务 goodput 也要分别报告。阶段测试若用了不同硬件规模和负载，不能直接拼成一个端到端服务结果；还需加入排队、传输和输出边界。流式语音另有首音频、滞后和打断指标，定义见[第 13 章](13-multimodal-and-reasoning.md)。
 

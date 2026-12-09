@@ -157,6 +157,7 @@
 | --- | --- | --- |
 | Gated Delta Network | 门控与增量更新的递归状态模块，可与 Attention、MoE 组合 | [06](06-modern-architectures.md) |
 | CED / CSA2 | 具体模型中的阶段分工 / 压缩稀疏注意力与跨层复用设计，不是通用缓存开关 | [06](06-modern-architectures.md) |
+| MSA2 / Lookahead sparse KV prefetch | 提前层数选定稀疏 KV 块并页对齐异步预取的协同机制；依赖对应训练且受 SSD IOPS/TBW 约束 | [06](06-modern-architectures.md)、[18](18-inference-engineering.md) |
 | SWA bounded replay | 有限后缀近似恢复滑窗状态；不保证完整前向等价 | [18](18-inference-engineering.md) |
 | Confidence-scheduled verification | 依据草稿接受概率估计与引擎特征分配验证长度，仍需目标验证 | [18](18-inference-engineering.md) |
 | Batch-invariant inference | 约束请求在不同组批下的计算结果；不同于固定采样种子 | [18](18-inference-engineering.md) |

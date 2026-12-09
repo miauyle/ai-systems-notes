@@ -256,3 +256,4 @@ SP 命名在不同论文中不完全一致，应核对实际算法。DCP 的支�
 | [非预期模型动作调查](https://www.anthropic.com/research/investigating-unintended-model-actions) | 2026-10-09；10-12 更正 | 环境阻塞与动作边界，[25](25-ai-security.md) |
 | [Qwen3.8-LiveTranslate](https://qwen.ai/blog?id=qwen3.8-livetranslate) | 2026-09-18 | 音频文本交错与流式状态，[13](13-multimodal-and-reasoning.md) |
 | [MiniMax M3.1 Flash](https://www.minimax.io/blog/minimax-m31f)、[Gemini 4 Argon 开发者发布](https://blog.google/innovation-and-ai/technology/developers-tools/build-with-gemini-4-argon/) | 2026-10-19 / 10-13 | 任务成本与发布边界案例；不推断内部架构，[30](30-ai-systems-performance.md) |
+| [MiniMax-AI/MFlashKV](https://github.com/MiniMax-AI/MFlashKV)（含 `docs/MFlashKV-MiniMax.pdf`） | 2026-12；2026-12-09 查阅 | MSA2 提前两层选块、4 KiB 页对齐、加速器直连 NVMe 异步预取与性能边界，[06](06-modern-architectures.md)、[18](18-inference-engineering.md)、[27](27-compute-infrastructure.md)、[30](30-ai-systems-performance.md) |
